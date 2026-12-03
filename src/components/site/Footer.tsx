@@ -35,14 +35,18 @@ export function Footer() {
           </h2>
           <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
             {[
-              { to: "/", label: "Home" },
-              { to: "/products", label: "Products" },
-              { to: "/services", label: "Services" },
-              { to: "/about", label: "About Us" },
-              { to: "/contact", label: "Contact" },
+              { to: "/" as const, label: "Home" },
+              { to: "/products" as const, label: "Products" },
+              { to: "/services" as const, label: "Services" },
+              { to: "/" as const, hash: "about", label: "About Us" },
+              { to: "/contact" as const, label: "Contact" },
             ].map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="transition-colors hover:text-accent">
+              <li key={l.label}>
+                <Link
+                  to={l.to}
+                  {...(l.hash ? { hash: l.hash } : {})}
+                  className="transition-colors hover:text-accent"
+                >
                   {l.label}
                 </Link>
               </li>

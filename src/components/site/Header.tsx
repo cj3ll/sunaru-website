@@ -3,21 +3,25 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 
-const links = [
+const links: Array<{
+  to: "/" | "/products" | "/services" | "/contact";
+  hash?: string;
+  label: string;
+}> = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
   { to: "/services", label: "Services" },
-  { to: "/about", label: "About Us" },
+  { to: "/", hash: "about", label: "About Us" },
   { to: "/contact", label: "Contact" },
-] as const;
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const href = useRouterState({ select: (s) => s.location.href });
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [href]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -27,14 +31,15 @@ export function Header() {
         <nav aria-label="Main navigation" className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
+              {...(l.hash ? { hash: l.hash } : {})}
               className="relative py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{
                 className:
                   "relative py-1 text-sm font-medium text-foreground after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:bg-accent",
               }}
-              activeOptions={{ exact: l.to === "/" }}
+              activeOptions={{ exact: l.to === "/", includeHash: l.to === "/" }}
             >
               {l.label}
             </Link>
@@ -68,14 +73,16 @@ export function Header() {
           <div className="container-x flex flex-col py-4">
             {links.map((l) => (
               <Link
-                key={l.to}
+                key={l.label}
                 to={l.to}
+                {...(l.hash ? { hash: l.hash } : {})}
+                onClick={() => setOpen(false)}
                 className="border-b border-border/60 py-4 text-sm font-medium text-muted-foreground last:border-0"
                 activeProps={{
                   className:
                     "border-b border-border/60 py-4 text-sm font-medium text-accent last:border-0",
                 }}
-                activeOptions={{ exact: l.to === "/" }}
+                activeOptions={{ exact: l.to === "/", includeHash: l.to === "/" }}
               >
                 {l.label}
               </Link>

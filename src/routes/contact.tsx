@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MapPin, Phone, Clock, Send, ExternalLink, Navigation } from "lucide-react";
+import { MapPin, Phone, Clock, ExternalLink, Navigation } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -24,7 +24,6 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const cardsRef = useScrollReveal();
-  const formRef = useScrollReveal();
 
   const googleMapsDirectionsUrl =
     "https://www.google.com/maps/search/?api=1&query=Sunaru+engineering+and+contracting+Taliparamba+Kannur+Kerala";
@@ -182,103 +181,6 @@ function ContactPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Inquiry Form Section */}
-      <section className="section bg-surface border-t border-border" ref={formRef}>
-        <div className="container-x max-w-4xl">
-          <div className="text-center max-w-xl mx-auto" data-reveal>
-            <p className="eyebrow justify-center">Inquiry Form</p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Send Us a Message</h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Fill in your details below and our team will get back to you within 24 hours with custom recommendations and pricing.
-            </p>
-          </div>
-
-          <div className="mt-12 card-quiet p-8 md:p-12 rounded-2xl bg-card" data-reveal data-reveal-delay="100">
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Your Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    placeholder="e.g. Rahul Sharma"
-                    className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Phone / WhatsApp Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    required
-                    placeholder="+91 90000 00000"
-                    className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="your.name@example.com"
-                    className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="product" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Product Interest
-                  </label>
-                  <select
-                    id="product"
-                    className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3.5 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
-                  >
-                    <option value="upvc-windows">uPVC Windows</option>
-                    <option value="upvc-doors">uPVC Doors</option>
-                    <option value="mosquito-doors">Mosquito Sliding &amp; Security Pleated Doors</option>
-                    <option value="invisible-grills">Invisible Grills</option>
-                    <option value="aluminium-cleats">Aluminium Angles &amp; Cleats (D-glOW)</option>
-                    <option value="full-project">Entire Home / Commercial Building Package</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Project Details / Requirements
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  placeholder="Share details like your location (e.g. Kannur, Thalassery), number of windows/doors, or any custom specifications..."
-                  className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
-                />
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent px-10 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground transition-opacity hover:opacity-90 rounded-lg shadow-md"
-                >
-                  Submit Inquiry <Send className="h-4 w-4" />
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       </section>

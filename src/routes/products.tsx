@@ -31,7 +31,7 @@ function ProductsPage() {
     <>
       <PageHero
         eyebrow="Products"
-        title="Our uPVC Windows, Doors & Systems"
+        title="Explore Our Premium uPVC Windows & Doors Collection"
         subtitle="Built for Kerala's climate — soundproof, termite-resistant, weather-sealed and low maintenance."
       />
 
