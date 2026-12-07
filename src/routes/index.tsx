@@ -105,34 +105,8 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="section" ref={benefitsRef}>
-        <div className="container-x">
-          <div className="max-w-2xl" data-reveal>
-            <p className="eyebrow">Why Choose Us</p>
-            <h2 className="mt-6 text-3xl font-semibold md:text-4xl">
-              Engineering that quietly does its job.
-            </h2>
-          </div>
-          <div className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map(({ Icon, title, text }, i) => (
-              <div
-                key={title}
-                data-reveal
-                data-reveal-delay={i * 75}
-                className="group bg-background p-8 transition-colors hover:bg-surface md:p-10"
-              >
-                <Icon className="h-6 w-6 text-accent" strokeWidth={1.4} />
-                <h3 className="mt-6 text-lg font-semibold">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* About Sunaru */}
-      <section id="about" className="section bg-surface scroll-mt-20" ref={aboutRef}>
+      <section id="about" className="section scroll-mt-20" ref={aboutRef}>
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <img
             src={aboutFactory}
@@ -159,6 +133,32 @@ function HomePage() {
               and long-term durability — backed by after-sales support that continues long after
               installation.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why choose us */}
+      <section className="section bg-surface" ref={benefitsRef}>
+        <div className="container-x">
+          <div className="max-w-2xl" data-reveal>
+            <p className="eyebrow">Why Choose Us</p>
+            <h2 className="mt-6 text-3xl font-semibold md:text-4xl">
+              Trusted uPVC Window & Door Manufacturers.
+            </h2>
+          </div>
+          <div className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map(({ Icon, title, text }, i) => (
+              <div
+                key={title}
+                data-reveal
+                data-reveal-delay={i * 75}
+                className="group bg-background p-8 transition-colors hover:bg-surface md:p-10"
+              >
+                <Icon className="h-6 w-6 text-accent" strokeWidth={1.4} />
+                <h3 className="mt-6 text-lg font-semibold">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

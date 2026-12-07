@@ -4,13 +4,12 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 
 const links: Array<{
-  to: "/" | "/products" | "/services" | "/contact";
+  to: "/" | "/products" | "/contact";
   hash?: string;
   label: string;
 }> = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
-  { to: "/services", label: "Services" },
   { to: "/", hash: "about", label: "About Us" },
   { to: "/contact", label: "Contact" },
 ];

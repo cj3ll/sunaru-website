@@ -37,7 +37,6 @@ export function Footer() {
             {[
               { to: "/" as const, label: "Home" },
               { to: "/products" as const, label: "Products" },
-              { to: "/services" as const, label: "Services" },
               { to: "/" as const, hash: "about", label: "About Us" },
               { to: "/contact" as const, label: "Contact" },
             ].map((l) => (

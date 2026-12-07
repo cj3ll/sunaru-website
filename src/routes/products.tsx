@@ -1,8 +1,50 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ClipboardCheck,
+  Factory,
+  Hammer,
+  Headphones,
+  PencilRuler,
+  RefreshCw,
+} from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { products } from "@/data/products";
+
+const services = [
+  {
+    Icon: ClipboardCheck,
+    title: "Consultation",
+    text: "We assess your space, orientation and budget, then recommend the right window and door solutions for how you actually use each room.",
+  },
+  {
+    Icon: PencilRuler,
+    title: "Custom Design",
+    text: "Solutions tailored to architectural drawings, structural openings and exact site dimensions — including non-standard shapes and spans.",
+  },
+  {
+    Icon: Factory,
+    title: "Supply & Sourcing",
+    text: "Premium uPVC profiles, mosquito systems and invisible grills sourced and quality-checked for Kerala's demanding climate.",
+  },
+  {
+    Icon: Hammer,
+    title: "Professional Installation",
+    text: "Trained installation teams work to level, plumb and sealed tolerances so performance matches specification.",
+  },
+  {
+    Icon: RefreshCw,
+    title: "Replacement & Upgradation",
+    text: "Swap ageing timber or aluminium frames for modern uPVC with minimal disruption to interiors and finishes.",
+  },
+  {
+    Icon: Headphones,
+    title: "After-Sales Support",
+    text: "Servicing, hardware adjustment and responsive assistance long after the project is handed over.",
+  },
+];
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -25,6 +67,7 @@ export const Route = createFileRoute("/products")({
 
 function ProductsPage() {
   const listRef = useScrollReveal();
+  const servicesRef = useScrollReveal();
   const ctaRef = useScrollReveal();
 
   return (
@@ -81,6 +124,40 @@ function ProductsPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="services" className="section bg-surface scroll-mt-20" ref={servicesRef}>
+        <div className="container-x">
+          <div className="max-w-2xl" data-reveal>
+            <p className="eyebrow">Services</p>
+            <h2 className="mt-6 text-3xl font-semibold md:text-4xl">
+              Complete Window &amp; Door Solutions
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+              From selection to installation, we deliver solutions designed around your space.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+            {services.map(({ Icon, title, text }, i) => (
+              <div
+                key={title}
+                data-reveal
+                data-reveal-delay={i * 80}
+                className="service-card group bg-background p-8 transition-colors hover:bg-surface md:p-10"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="service-icon h-6 w-6 text-accent" strokeWidth={1.4} />
+                  <span className="text-xs font-semibold tracking-[0.18em] text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-lg font-semibold">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
