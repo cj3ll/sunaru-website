@@ -12,10 +12,13 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 import heroVilla from "@/assets/hero-villa.jpg";
 import aboutFactory from "@/assets/about-factory.jpg";
-import projectResidential from "@/assets/project-residential.jpg";
-import projectVilla from "@/assets/project-villa.jpg";
-import projectApartment from "@/assets/project-apartment.jpg";
-import projectCommercial from "@/assets/project-commercial.jpg";
+import projectImg1 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.46 PM.jpeg";
+import projectImg2 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.47 PM.jpeg";
+import projectImg3 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.47 PM (1).jpeg";
+import projectImg4 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.47 PM (2).jpeg";
+import projectImg5 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.48 PM.jpeg";
+import projectImg6 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.48 PM (1).jpeg";
+import projectImg7 from "@/assets/WhatsApp Image 2026-12-11 at 3.00.49 PM.jpeg";
 import { products } from "@/data/products";
 
 export const Route = createFileRoute("/")({
@@ -48,10 +51,13 @@ const benefits = [
 ];
 
 const projects = [
-  { image: projectResidential, title: "Residential", caption: "Private residence — casement & fixed glazing", alt: "Modern residential home extension with white uPVC windows and doors" },
-  { image: projectVilla, title: "Villa", caption: "Hillside villa — large sliding door systems", alt: "Luxury villa at dusk with expansive uPVC sliding doors and pool" },
-  { image: projectApartment, title: "Apartment", caption: "Residential tower — balcony door systems", alt: "Modern apartment facade with repeating white framed balcony doors" },
-  { image: projectCommercial, title: "Commercial", caption: "Corporate office — fixed façade glazing", alt: "Contemporary commercial office building with large glazed window systems" },
+  { image: projectImg1, alt: "Sunaru uPVC window installation project 1" },
+  { image: projectImg2, alt: "Sunaru uPVC window installation project 2" },
+  { image: projectImg3, alt: "Sunaru uPVC window installation project 3" },
+  { image: projectImg4, alt: "Sunaru uPVC window and door installation project 4" },
+  { image: projectImg5, alt: "Sunaru uPVC balcony window installation project 5" },
+  { image: projectImg6, alt: "Sunaru uPVC window installation project 6" },
+  { image: projectImg7, alt: "Sunaru uPVC window installation project 7" },
 ];
 
 function HomePage() {
@@ -226,24 +232,18 @@ function HomePage() {
             <p className="eyebrow">Projects</p>
             <h2 className="mt-6 text-3xl font-semibold md:text-4xl">Our Latest Projects.</h2>
           </div>
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {projects.map((p, i) => (
-              <figure key={p.title} className="group" data-reveal data-reveal-delay={i * 80}>
+              <div key={p.alt} className="group" data-reveal data-reveal-delay={i * 80}>
                 <div className="media-zoom aspect-square">
                   <img
                     src={p.image}
                     alt={p.alt}
                     loading="lazy"
-                    width={1024}
-                    height={1024}
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-4">
-                  <h3 className="text-sm font-semibold">{p.title}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{p.caption}</p>
-                </figcaption>
-              </figure>
+              </div>
             ))}
           </div>
         </div>
