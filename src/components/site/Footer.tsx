@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { products } from "@/data/products";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -13,13 +14,22 @@ export function Footer() {
           </p>
           <div className="mt-6 flex gap-3">
             {[
-              { Icon: Instagram, label: "Instagram" },
-              { Icon: Facebook, label: "Facebook" },
-              { Icon: Linkedin, label: "LinkedIn" },
-            ].map(({ Icon, label }) => (
+              {
+                Icon: Instagram,
+                label: "Instagram",
+                href: "https://www.instagram.com/sunaruec?lqvp=MXN3NnZyejdwNHFrcA==",
+              },
+              {
+                Icon: Facebook,
+                label: "Facebook",
+                href: "https://www.facebook.com/profile.php?id=61568415121719",
+              },
+            ].map(({ Icon, label, href }) => (
               <a
                 key={label}
-                href="#"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className="inline-flex h-10 w-10 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-accent hover:text-accent"
               >
@@ -58,17 +68,17 @@ export function Footer() {
             Products
           </h2>
           <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-            {[
-              "uPVC Windows",
-              "uPVC Doors",
-              "Mosquito Sliding Doors",
-              "Security Pleated Mosquito Doors",
-              "Invisible Grills",
-              "Aluminium Angles & Cleats",
-            ].map((p) => (
-              <li key={p}>
-                <Link to="/products" className="transition-colors hover:text-accent">
-                  {p}
+            {products.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  to="/products"
+                  hash={p.slug}
+                  onClick={() => {
+                    document.getElementById(p.slug)?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="transition-colors hover:text-accent"
+                >
+                  {p.name}
                 </Link>
               </li>
             ))}
@@ -105,9 +115,31 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-3 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Sunaru Engineering & Contracting. All rights reserved.</p>
-          <p>An affiliate of House of Royal Decor &mdash; 25+ years of trusted quality.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/privacy-policy" className="transition-colors hover:text-accent">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="transition-colors hover:text-accent">
+              Terms
+            </Link>
+            <span aria-hidden="true" className="text-border">
+              |
+            </span>
+            <p>
+              Developed by{" "}
+              <a
+                href="https://sinaura.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Best Digital Marketing Agency in Kerala"
+                className="font-semibold text-accent transition-opacity hover:opacity-80"
+              >
+                Sinaura
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

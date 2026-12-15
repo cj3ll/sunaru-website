@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
@@ -69,6 +70,18 @@ function ProductsPage() {
   const listRef = useScrollReveal();
   const servicesRef = useScrollReveal();
   const ctaRef = useScrollReveal();
+  const hash = useRouterState({ select: (s) => s.location.hash });
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace(/^#/, "");
+    const el = document.getElementById(id);
+    if (el) {
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  }, [hash]);
 
   return (
     <>
